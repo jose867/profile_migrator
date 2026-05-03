@@ -1,0 +1,59 @@
+/*
+  Estilos mínimos y no intrusivos.
+  No se fuerzan colores de fondo globales para respetar el tema nativo
+  del sistema operativo (incluyendo el modo oscuro de Windows).
+*/
+
+/* Progress bars: solo coloreamos el chunk, sin tocar fondo ni texto */
+QProgressBar::chunk {
+    border-radius: 3px;
+}
+
+QProgressBar#progressBackup::chunk {
+    background-color: #4CAF50;
+}
+
+QProgressBar#progressRestore::chunk {
+    background-color: #2196F3;
+}
+
+/* Logs monoespaciados */
+QTextEdit#logBackup,
+QTextEdit#logRestore {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 10pt;
+}
+
+/* QGroupBox: un ligero redondeo de borde que respeta el fondo nativo */
+QGroupBox {
+    font-weight: bold;
+    border: 1px solid rgba(128, 128, 128, 0.4);
+    border-radius: 5px;
+    margin-top: 8px;
+    padding-top: 8px;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 8px;
+    padding: 0 4px;
+}
+
+/* Scroll area sin borde extra */
+QScrollArea {
+    border: none;
+}
+
+/* Padding cómodo en widgets editables sin forzar fondo */
+QComboBox,
+QLineEdit {
+    padding: 3px 6px;
+}
+
+QLabel {
+    padding: 2px 0px;
+}
+
+QCheckBox {
+    spacing: 6px;
+}
